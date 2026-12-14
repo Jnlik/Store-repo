@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET (UG) CBT Mock Test — Biomolecules PYQs</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .palette-btn { transition: transform 0.1s ease, box-shadow 0.15s ease; }
+    .palette-btn:active { transform: scale(0.95); }
+    .option-card { transition: border-color 0.15s ease, background-color 0.15s ease; }
+    /* Custom scrollbar for palette & question pane */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ==================== START / INSTRUCTIONS SCREEN ==================== -->
+  <div id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-3xl w-full bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <!-- Top Banner -->
+      <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white px-6 py-6 sm:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-900 uppercase tracking-wide">
+            NTA CBT Simulation
+          </span>
+          <span class="text-xs text-blue-200 font-medium">Zoology • Chapter: Biomolecules</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">NEET (UG) Practice Examination</h1>
+        <p class="text-blue-100 text-sm sm:text-base mt-1">41 Previous Year Questions (2013 – 2024) • Dr. Akanksha Agarwal Ma'am Notes</p>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Key Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-medium text-slate-500 uppercase">Questions</div>
+            <div class="text-xl font-bold text-slate-900 mt-0.5">41 MCQs</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-medium text-slate-500 uppercase">Max Marks</div>
+            <div class="text-xl font-bold text-slate-900 mt-0.5">164</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-medium text-emerald-700 uppercase">Correct</div>
+            <div class="text-xl font-bold text-emerald-700 mt-0.5">+4 Marks</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-medium text-rose-700 uppercase">Incorrect</div>
+            <div class="text-xl font-bold text-rose-700 mt-0.5">-1 Mark</div>
+          </div>
+        </div>
+
+        <!-- Timer Mode Selection -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Select Exam Duration</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="duration-selector">
+            <button type="button" data-minutes="45" class="duration-btn active-duration border-2 border-blue-600 bg-blue-50 text-blue-900 rounded-xl p-3 text-left transition">
+              <div class="font-bold text-sm">45 Minutes</div>
+              <div class="text-xs text-blue-700 mt-0.5">Standard NEET pace (~1 min/Q)</div>
+            </button>
+            <button type="button" data-minutes="30" class="duration-btn border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-700 rounded-xl p-3 text-left transition">
+              <div class="font-bold text-sm">30 Minutes</div>
+              <div class="text-xs text-slate-500 mt-0.5">Speed drill challenge</div>
+            </button>
+            <button type="button" data-minutes="0" class="duration-btn border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-700 rounded-xl p-3 text-left transition">
+              <div class="font-bold text-sm">Untimed Mode</div>
+              <div class="text-xs text-slate-500 mt-0.5">Relaxed practice (stopwatch)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Palette Legend & Instructions -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">Question Palette Legend & Rules</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-md bg-slate-200 border border-slate-300 flex items-center justify-center font-bold text-slate-700 shrink-0">1</span>
+              <span>You have not visited the question yet.</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-md bg-rose-500 text-white flex items-center justify-center font-bold shrink-0">2</span>
+              <span>You have not answered the question.</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-md bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">3</span>
+              <span>You have answered the question.</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold shrink-0">4</span>
+              <span>Marked for review (not answered).</span>
+            </div>
+            <div class="flex items-center gap-2.5 sm:col-span-2">
+              <span class="relative w-7 h-7 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold shrink-0">
+                5
+                <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white"></span>
+              </span>
+              <span>Answered &amp; Marked for Review (will be evaluated for scoring).</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 pt-1 border-t border-slate-200">
+            Tip: Use keys <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px] font-mono">1</kbd>–<kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px] font-mono">4</kbd> to select options and <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px] font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px] font-mono">→</kbd> to navigate.
+          </p>
+        </div>
+
+        <!-- Start Button -->
+        <div class="flex justify-end">
+          <button id="start-exam-btn" type="button" class="w-full sm:w-auto px-8 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base">
+            <span>I am ready to begin</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXAM SCREEN ==================== -->
+  <div id="exam-screen" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    <!-- Top Bar -->
+    <header class="bg-blue-900 text-white px-4 py-2.5 flex items-center justify-between gap-3 shrink-0 shadow-sm">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="bg-amber-400 text-slate-900 font-extrabold text-xs px-2 py-1 rounded uppercase tracking-wider shrink-0">NEET CBT</div>
+        <div class="truncate">
+          <div class="font-bold text-sm sm:text-base truncate">Biomolecules — Zoology PYQs</div>
+          <div class="text-[11px] text-blue-200 hidden sm:block">41 Questions • +4 / -1 Marking</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Timer -->
+        <div id="timer-box" class="flex items-center gap-1.5 bg-blue-950/80 border border-blue-700 px-3 py-1.5 rounded-lg font-mono text-sm sm:text-base font-bold">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="timer-display">45:00</span>
+        </div>
+
+        <!-- Mobile Palette Toggle -->
+        <button id="toggle-palette-btn" type="button" class="lg:hidden bg-blue-800 hover:bg-blue-700 border border-blue-600 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Palette</span>
+        </button>
+
+        <!-- Submit Button -->
+        <button id="open-submit-modal-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg shadow transition">
+          Submit
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex overflow-hidden relative">
+      <!-- Left: Question Area -->
+      <main class="flex-1 flex flex-col bg-white overflow-hidden">
+        <!-- Question Subheader -->
+        <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <span class="text-sm sm:text-base font-bold text-slate-900">Question <span id="q-num">1</span> <span class="text-slate-400 font-normal">/ 41</span></span>
+            <span id="q-year" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold">2022</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">+4</span>
+            <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">-1</span>
+          </div>
+        </div>
+
+        <!-- Scrollable Question + Options -->
+        <div id="question-scroll-area" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+          <div id="question-stem" class="text-slate-900 text-base sm:text-[17px] leading-relaxed font-medium"></div>
+          <div id="question-extra" class="empty:hidden"></div>
+          <div id="options-container" class="space-y-3 max-w-3xl"></div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-prev" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+              &larr; Previous
+            </button>
+            <button id="btn-clear" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              Clear Response
+            </button>
+            <button id="btn-mark-review" type="button" class="px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold transition">
+              Mark for Review &amp; Next
+            </button>
+          </div>
+          <button id="btn-save-next" type="button" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition ml-auto">
+            Save &amp; Next &rarr;
+          </button>
+        </div>
+      </main>
+
+      <!-- Right: Question Palette Sidebar -->
+      <aside id="palette-sidebar" class="hidden lg:flex flex-col w-72 xl:w-80 bg-slate-50 border-l border-slate-200 shrink-0 absolute lg:static inset-y-0 right-0 z-30 shadow-xl lg:shadow-none">
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-white">
+          <h3 class="font-bold text-sm text-slate-800 uppercase tracking-wide">Question Palette</h3>
+          <button id="close-palette-btn" type="button" class="lg:hidden text-slate-500 hover:text-slate-800 p-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Status Counts -->
+        <div class="p-3 bg-white border-b border-slate-200 grid grid-cols-2 gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded bg-emerald-600 text-white flex items-center justify-center font-bold text-[11px]" id="count-answered">0</span>
+            <span class="text-slate-600">Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded bg-rose-500 text-white flex items-center justify-center font-bold text-[11px]" id="count-not-answered">0</span>
+            <span class="text-slate-600">Not Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[11px]" id="count-not-visited">41</span>
+            <span class="text-slate-600">Not Visited</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-[11px]" id="count-marked">0</span>
+            <span class="text-slate-600">Marked</span>
+          </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="flex-1 overflow-y-auto p-4">
+          <div id="palette-grid" class="grid grid-cols-5 gap-2.5"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Submit Examination?</h3>
+      <p class="text-sm text-slate-600">Please review your attempt summary before final submission. Once submitted, you cannot change your answers.</p>
+      <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+        <div>
+          <div class="text-slate-500">Answered</div>
+          <div id="modal-answered" class="text-lg font-bold text-emerald-600">0</div>
+        </div>
+        <div>
+          <div class="text-slate-500">Unanswered</div>
+          <div id="modal-unanswered" class="text-lg font-bold text-rose-600">41</div>
+        </div>
+        <div>
+          <div class="text-slate-500">Marked</div>
+          <div id="modal-marked" class="text-lg font-bold text-purple-600">0</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancel-submit-btn" type="button" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold">
+          Resume Exam
+        </button>
+        <button id="confirm-submit-btn" type="button" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow">
+          Yes, Submit Test
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESULTS & REVIEW SCREEN ==================== -->
+  <div id="result-screen" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Score Card -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-blue-200 font-semibold">NEET (UG) Score Card</div>
+            <h1 class="text-2xl font-extrabold mt-0.5">Biomolecules — PYQs Result</h1>
+          </div>
+          <button id="retake-btn" type="button" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm rounded-lg shadow transition">
+            Retake Exam
+          </button>
+        </div>
+
+        <div class="p-6 grid grid-cols-2 sm:grid-cols-5 gap-4">
+          <div class="col-span-2 sm:col-span-1 bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-blue-700 uppercase">Total Score</div>
+            <div id="res-score" class="text-3xl font-extrabold text-blue-900 mt-1">0 / 164</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase">Correct (+4)</div>
+            <div id="res-correct" class="text-2xl font-bold text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-rose-700 uppercase">Incorrect (-1)</div>
+            <div id="res-wrong" class="text-2xl font-bold text-rose-700 mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-slate-600 uppercase">Unattempted</div>
+            <div id="res-skipped" class="text-2xl font-bold text-slate-800 mt-1">0</div>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-indigo-700 uppercase">Accuracy &amp; Time</div>
+            <div id="res-accuracy" class="text-xl font-bold text-indigo-900 mt-1">0%</div>
+            <div id="res-time" class="text-xs text-indigo-600 font-mono mt-0.5">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-bold text-slate-900">Detailed Solutions &amp; Answer Key</h2>
+        <div class="flex flex-wrap gap-2" id="review-filters">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white">All (41)</button>
+          <button type="button" data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Correct</button>
+          <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Incorrect</button>
+          <button type="button" data-filter="skipped" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Unattempted</button>
+        </div>
+      </div>
+
+      <!-- Review List -->
+      <div id="review-list" class="space-y-4 pb-10"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 41 BIOMOLECULES PYQs ====================
+    const QUESTIONS = [
+      {
+        id: 1,
+        year: "2022",
+        stem: `Read the following statements and choose the set of <strong>correct</strong> statements:<br>
+        <div class="mt-2 space-y-1 text-slate-800">
+          <div><strong>A.</strong> Lecithin found in the plasma membrane is a glycolipid</div>
+          <div><strong>B.</strong> Saturated fatty acids possess one or more C=C bonds</div>
+          <div><strong>C.</strong> Gingely oil has lower melting point, hence remains as oil in winter</div>
+          <div><strong>D.</strong> Lipids are generally insoluble in water but soluble in some organic solvents</div>
+          <div><strong>E.</strong> When fatty acid is esterified with glycerol, monoglycerides are formed</div>
+        </div>
+        <div class="mt-2">Choose the correct answer from the options given below.</div>`,
+        options: ["A, B and D only", "A, B and C only", "A, D and E only", "C, D and E only"],
+        answer: 3,
+        explanation: "Lecithin is a phospholipid (not glycolipid), and saturated fatty acids lack C=C double bonds. Statements C, D, and E are correct."
+      },
+      {
+        id: 2,
+        year: "2021",
+        stem: `Following are the statements with reference to 'lipids'.<br>
+        <div class="mt-2 space-y-1 text-slate-800">
+          <div><strong>A.</strong> Lipids having only single bonds are called unsaturated fatty acids.</div>
+          <div><strong>B.</strong> Lecithin is a phospholipid.</div>
+          <div><strong>C.</strong> Trihydroxy propane is glycerol.</div>
+          <div><strong>D.</strong> Palmitic acid has 20 carbon atoms including carboxyl carbon.</div>
+          <div><strong>E.</strong> Arachidonic acid has 16 carbon atoms.</div>
+        </div>
+        <div class="mt-2">Choose the <strong>correct answer</strong> from the options given below.</div>`,
+        options: ["C & D only", "B & C only", "B & E only", "C, D and E only"],
+        answer: 1,
+        explanation: "Lecithin is a phospholipid (B) and glycerol is trihydroxy propane (C). Palmitic acid has 16 carbons and arachidonic acid has 20 carbons; single-bond fatty acids are saturated."
+      },
+      {
+        id: 3,
+        year: "2020",
+        stem: `Identify the basic amino acid from the following.`,
+        options: ["Glutamic acid", "Lysine", "Valine", "Tyrosine"],
+        answer: 1,
+        explanation: "Lysine is a basic amino acid, glutamic acid is acidic, valine is neutral, and tyrosine is an aromatic amino acid."
+      },
+      {
+        id: 4,
+        year: "2020-Covid",
+        stem: `Identify the statement which is <strong>incorrect</strong>.`,
+        options: [
+          "Glycine is an example of lipids",
+          "Lecithin contains phosphorus atom in its structure",
+          "Tyrosine possesses aromatic ring in its structure",
+          "Sulphur is an integral part of cysteine"
+        ],
+        answer: 0,
+        explanation: "Glycine is the simplest amino acid (with R = H), not a lipid."
+      },
+      {
+        id: 5,
+        year: "2016 - I",
+        stem: `A typical fat molecule is made up of:`,
+        options: [
+          "Three glycerol molecules and one fatty acid molecule",
+          "One glycerol and three fatty acid molecules",
+          "One glycerol and one fatty acid molecule",
+          "Three glycerol and three fatty acid molecules"
+        ],
+        answer: 1,
+        explanation: "A typical fat (triglyceride) consists of one glycerol molecule esterified with three fatty acid molecules."
+      },
+      {
+        id: 6,
+        year: "2013",
+        stem: `A phosphoglyceride is always made up of:`,
+        options: [
+          "A saturated or unsaturated fatty acid esterified to a phosphate group which is also attached to a glycerol molecule",
+          "Only a saturated fatty acid esterified to a glycerol molecule to which a phosphate group is also attached",
+          "Only an unsaturated fatty acid esterified to a glycerol molecule to which a phosphate group is also attached",
+          "A saturated or unsaturated fatty acid esterified to a glycerol molecule to which a phosphate group is also attached"
+        ],
+        answer: 3,
+        explanation: "In phosphoglycerides, saturated or unsaturated fatty acids are esterified to a glycerol molecule, to which a phosphate group is also attached."
+      },
+      {
+        id: 7,
+        year: "2021",
+        stem: `Identify the <strong>incorrect</strong> pair.`,
+        options: ["Toxin - Abrin", "Lectins - Concanavalin A", "Drugs - Ricin", "Alkaloids - Codeine"],
+        answer: 2,
+        explanation: "Ricin (along with abrin) is classified as a toxin, not a drug (drugs include vinblastin and curcumin)."
+      },
+      {
+        id: 8,
+        year: "2021",
+        stem: `Which of the following are <strong>not</strong> secondary metabolites in plants?`,
+        options: ["Amino acids, glucose", "Vinblastin, curcumin", "Rubber, gums", "Morphine, codeine"],
+        answer: 0,
+        explanation: "Amino acids and glucose are primary metabolites directly involved in normal growth, development, and physiological processes."
+      },
+      {
+        id: 9,
+        year: "2019",
+        stem: `Concanavalin A is`,
+        options: ["An alkaloid", "An essential oil", "A lectin", "A pigment"],
+        answer: 2,
+        explanation: "Concanavalin A is a well-known lectin (carbohydrate-binding protein) listed under secondary metabolites in NCERT."
+      },
+      {
+        id: 10,
+        year: "2022",
+        stem: `Match List-I with List-II. Choose the correct answer from the options given below.`,
+        table: {
+          headers: ["List-I (Biological Molecules)", "List-II (Biological function)"],
+          rows: [
+            ["(A) Glycogen", "(i) Hormone"],
+            ["(B) Globulin", "(ii) Biocatalyst"],
+            ["(C) Steroids", "(iii) Antibody"],
+            ["(D) Thrombin", "(iv) Storage product"]
+          ]
+        },
+        options: [
+          "A-iv, B-iii, C-i, D-ii",
+          "A-iii, B-ii, C-iv, D-i",
+          "A-iv, B-ii, C-i, D-iii",
+          "A-ii, B-iv, C-iii, D-i"
+        ],
+        answer: 0,
+        explanation: "Glycogen is a storage polysaccharide (iv); Globulin acts as an antibody (iii); Steroids include hormones (i); Thrombin is a biocatalyst/enzyme in blood clotting (ii)."
+      },
+      {
+        id: 11,
+        year: "2020",
+        stem: `Which one of the following is the most abundant protein in the animals?`,
+        options: ["Collagen", "Lectin", "Insulin", "Haemoglobin"],
+        answer: 0,
+        explanation: "Collagen is the most abundant protein in the animal world, while RuBisCO is the most abundant protein in the whole biosphere."
+      },
+      {
+        id: 12,
+        year: "2019",
+        stem: `Which of the following glucose transporters is insulin-dependent?`,
+        options: ["GLUT I", "GLUT II", "GLUT III", "GLUT IV"],
+        answer: 3,
+        explanation: "GLUT-4 enables insulin-dependent glucose transport into cells (muscle and adipose tissue)."
+      },
+      {
+        id: 13,
+        year: "2017-Delhi",
+        stem: `Which of the following are <strong>not</strong> polymeric?`,
+        options: ["Nucleic acids", "Proteins", "Polysaccharides", "Lipids"],
+        answer: 3,
+        explanation: "Lipids are not strictly macromolecules or polymers; they have molecular weights under 800 Da and appear in the acid-insoluble fraction due to membrane vesicles."
+      },
+      {
+        id: 14,
+        year: "2016 - II [OS]",
+        stem: `Which of the following is the least likely to be involved in stabilising the three-dimensional folding of most proteins?`,
+        options: ["Hydrophobic interaction", "Ester bonds", "Hydrogen bonds", "Electrostatic interaction"],
+        answer: 1,
+        explanation: "Ester bonds are characteristic of fats (lipids) and nucleic acids, not protein 3D folding (which uses H-bonds, hydrophobic, electrostatic, and disulphide bonds)."
+      },
+      {
+        id: 15,
+        year: "2022",
+        stem: `Exoskeleton of arthropods is composed of:`,
+        options: ["Glucosamine", "Cutin", "Cellulose", "Chitin"],
+        answer: 3,
+        explanation: "The exoskeleton of arthropods is made of chitin, a complex homopolysaccharide composed of N-acetyl glucosamine (NAG) units."
+      },
+      {
+        id: 16,
+        year: "2021",
+        stem: `Match List-I with List-II. Choose the correct answer from the options given below.`,
+        table: {
+          headers: ["List-I", "List-II"],
+          rows: [
+            ["(A) Protein", "(i) C = C double bonds"],
+            ["(B) Unsaturated fatty acid", "(ii) Phosphodiester bonds"],
+            ["(C) Nucleic acid", "(iii) Glycosidic bonds"],
+            ["(D) Polysaccharide", "(iv) Peptide bonds"]
+          ]
+        },
+        options: [
+          "A-(i), B-(iv), C-(iii), D-(ii)",
+          "A-(ii), B-(i), C-(iv), D-(iii)",
+          "A-(iv), B-(iii), C-(i), D-(ii)",
+          "A-(iv), B-(i), C-(ii), D-(iii)"
+        ],
+        answer: 3,
+        explanation: "Proteins have peptide bonds (iv); unsaturated fatty acids have C=C double bonds (i); nucleic acids have phosphodiester bonds (ii); polysaccharides have glycosidic bonds (iii)."
+      },
+      {
+        id: 17,
+        year: "2020",
+        stem: `Identify the substances having glycosidic bond and peptide bond, respectively in their structure:`,
+        options: ["Glycerol, trypsin", "Cellulose, lecithin", "Inulin, insulin", "Chitin, cholesterol"],
+        answer: 2,
+        explanation: "Inulin is a polymer of fructose (glycosidic bonds), and insulin is a protein hormone (peptide bonds)."
+      },
+      {
+        id: 18,
+        year: "2020-Covid",
+        stem: `Match the following. Select the correct option:`,
+        table: {
+          headers: ["Column-I", "Column-II"],
+          rows: [
+            ["(A) Aquaporin", "(i) Amide"],
+            ["(B) Asparagine", "(ii) Polysaccharide"],
+            ["(C) Abscisic acid", "(iii) Polypeptide"],
+            ["(D) Chitin", "(iv) Carotenoids"]
+          ]
+        },
+        options: [
+          "A-(ii), B-(iii), C-(iv), D-(i)",
+          "A-(ii), B-(i), C-(iv), D-(iii)",
+          "A-(iii), B-(i), C-(ii), D-(iv)",
+          "A-(iii), B-(i), C-(iv), D-(ii)"
+        ],
+        answer: 3,
+        explanation: "Aquaporin is a channel protein/polypeptide (iii); Asparagine is an amide (i); Abscisic acid is a carotenoid derivative (iv); Chitin is a polysaccharide (ii)."
+      },
+      {
+        id: 19,
+        year: "2018",
+        stem: `The two functional groups characteristic of sugars are:`,
+        options: ["Hydroxyl and methyl", "Carbonyl and methyl", "Carbonyl and phosphate", "Carbonyl and hydroxyl"],
+        answer: 3,
+        explanation: "Sugars are polyhydroxy aldehydes or ketones, so their two characteristic functional groups are carbonyl (-C=O) and hydroxyl (-OH)."
+      },
+      {
+        id: 20,
+        year: "2016 - I",
+        stem: `Which one of the following statements is <strong>wrong</strong>?`,
+        options: [
+          "Sucrose is a disaccharide",
+          "Cellulose is a polysaccharide",
+          "Uracil is a pyrimidine",
+          "Glycine is a sulphur containing amino acid"
+        ],
+        answer: 3,
+        explanation: "Glycine does not contain sulphur; cysteine and methionine are the sulphur-containing amino acids."
+      },
+      {
+        id: 21,
+        year: "2015 Re",
+        stem: `The chitinous exoskeleton of arthropods is formed by the polymerisation of:`,
+        options: [
+          "D-glucosamine",
+          "N-acetyl glucosamine",
+          "Lipoglycans",
+          "Keratin sulphate and chondroitin sulphate"
+        ],
+        answer: 1,
+        explanation: "Chitin is a homopolymer of N-acetyl glucosamine (NAG) linked by β-1,4 glycosidic bonds."
+      },
+      {
+        id: 22,
+        year: "2015 Re",
+        stem: `Which of the following biomolecules does have phosphodiester bond?`,
+        options: [
+          "Monosaccharides in polysaccharide",
+          "Amino acids in a polypeptide",
+          "Nucleic acids in a nucleotide",
+          "Fatty acids in a diglyceride"
+        ],
+        answer: 2,
+        explanation: "Nucleotides in nucleic acids (DNA/RNA) are joined together by 3'-5' phosphodiester bonds."
+      },
+      {
+        id: 23,
+        year: "2014",
+        stem: `Which one of the following is a <strong>non-reducing</strong> carbohydrate?`,
+        options: ["Ribose 5-phosphate", "Maltose", "Sucrose", "Lactose"],
+        answer: 2,
+        explanation: "Sucrose is a non-reducing sugar because both the anomeric carbons of glucose and fructose are involved in the glycosidic bond."
+      },
+      {
+        id: 24,
+        year: "2020",
+        stem: `Match the following. Choose the correct option from the following:`,
+        table: {
+          headers: ["Column-I", "Column-II"],
+          rows: [
+            ["(A) Inhibitor of catalytic activity", "(i) Ricin"],
+            ["(B) Possess peptide bonds", "(ii) Malonate"],
+            ["(C) Cell wall material in fungi", "(iii) Chitin"],
+            ["(D) Secondary metabolite", "(iv) Collagen"]
+          ]
+        },
+        options: [
+          "A-(iii), B-(i), C-(iv), D-(ii)",
+          "A-(iii), B-(iv), C-(i), D-(ii)",
+          "A-(ii), B-(iii), C-(i), D-(iv)",
+          "A-(ii), B-(iv), C-(iii), D-(i)"
+        ],
+        answer: 3,
+        explanation: "Malonate inhibits succinic dehydrogenase (ii); Collagen is a protein with peptide bonds (iv); Chitin forms fungal cell walls (iii); Ricin is a secondary metabolite/toxin (i)."
+      },
+      {
+        id: 25,
+        year: "2019",
+        stem: `Consider the following statement:<br>
+        <div class="mt-2 space-y-1 text-slate-800">
+          <div><strong>A.</strong> Coenzyme or metal ion that is tightly bound to enzyme protein is called prosthetic group.</div>
+          <div><strong>B.</strong> A complete catalytic active enzyme with its bound prosthetic group is called apoenzyme.</div>
+        </div>
+        <div class="mt-2">Select the correct option.</div>`,
+        options: [
+          "Both (A) and (B) are true.",
+          "(A) is true but (B) is false.",
+          "Both (A) and (B) are false.",
+          "(A) is false but (B) is true."
+        ],
+        answer: 1,
+        explanation: "Statement A is true (organic prosthetic groups are tightly bound to the apoenzyme), whereas Statement B is false because the complete catalytically active enzyme is called a holoenzyme (the protein portion alone is the apoenzyme)."
+      },
+      {
+        id: 26,
+        year: "2017-Delhi",
+        stem: `Which one of the following statements is <strong>correct</strong>, with reference to enzymes?`,
+        options: [
+          "Apoenzyme = Holoenzyme + Coenzyme",
+          "Holoenzyme = Apoenzyme + Coenzyme",
+          "Coenzyme = Apoenzyme + Holoenzyme",
+          "Holoenzyme = Coenzyme + Cofactor"
+        ],
+        answer: 1,
+        explanation: "A complete catalytically active holoenzyme is formed by combining the protein part (apoenzyme) with the non-protein cofactor (such as a coenzyme)."
+      },
+      {
+        id: 27,
+        year: "2016 - II",
+        stem: `Which of the following describes the given graph correctly?`,
+        svg: `<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 inline-block">
+          <svg viewBox="0 0 340 220" class="w-full max-w-xs h-auto" aria-label="Potential Energy vs Reaction Graph">
+            <!-- Axes -->
+            <line x1="45" y1="190" x2="320" y2="190" stroke="#1e293b" stroke-width="2"/>
+            <polygon points="320,190 312,186 312,194" fill="#1e293b"/>
+            <line x1="45" y1="190" x2="45" y2="15" stroke="#1e293b" stroke-width="2"/>
+            <polygon points="45,15 41,23 49,23" fill="#1e293b"/>
+            <!-- Axis Labels -->
+            <text x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Potential Energy</text>
+            <text x="185" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Reaction</text>
+            <!-- Substrate Dashed Line -->
+            <line x1="45" y1="120" x2="290" y2="120" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="52" y="136" font-size="12" font-weight="600" fill="#1e293b">Substrate</text>
+            <text x="262" y="182" font-size="12" font-weight="600" fill="#1e293b">Product</text>
+            <!-- Curve B (without enzyme - higher peak) -->
+            <path d="M 45 120 C 95 120, 115 28, 155 28 C 195 28, 220 165, 290 165" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <!-- Curve A (with enzyme - lower peak) -->
+            <path d="M 45 120 C 95 120, 115 80, 155 80 C 195 80, 220 165, 290 165" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <!-- Arrow A -->
+            <line x1="138" y1="82" x2="138" y2="118" stroke="#dc2626" stroke-width="1.5"/>
+            <polygon points="138,80 135,86 141,86" fill="#dc2626"/>
+            <polygon points="138,120 135,114 141,114" fill="#dc2626"/>
+            <text x="126" y="105" font-size="12" font-weight="700" fill="#dc2626">A</text>
+            <!-- Arrow B -->
+            <line x1="162" y1="30" x2="162" y2="118" stroke="#dc2626" stroke-width="1.5"/>
+            <polygon points="162,28 159,34 165,34" fill="#dc2626"/>
+            <polygon points="162,120 159,114 165,114" fill="#dc2626"/>
+            <text x="170" y="75" font-size="12" font-weight="700" fill="#dc2626">B</text>
+          </svg>
+        </div>`,
+        options: [
+          "Endothermic reaction with energy A in absence of enzyme and B in presence of enzyme",
+          "Exothermic reaction with energy A in absence of enzyme and B in presence of enzyme",
+          "Endothermic reaction with energy A in presence of enzyme and B in absence of enzyme",
+          "Exothermic reaction with energy A in presence of enzyme and B in absence of enzyme."
+        ],
+        answer: 3,
+        explanation: "Because the Product has lower potential energy than the Substrate, it is an exothermic reaction. Enzymes lower activation energy, so A represents activation energy with the enzyme and B without it."
+      },
+      {
+        id: 28,
+        year: "2016 - II",
+        stem: `A non-proteinaceous enzyme is:`,
+        options: ["Ligase", "Deoxyribonuclease", "Lysozyme", "Ribozyme"],
+        answer: 3,
+        explanation: "Ribozymes are catalytic RNA molecules (non-proteinaceous enzymes)."
+      },
+      {
+        id: 29,
+        year: "2015",
+        stem: `Which one of the following statements is <strong>incorrect</strong>?`,
+        options: [
+          "The competitive inhibitor does not affect the rate of breakdown of the enzyme substrate complex",
+          "The presence of the competitive inhibitor decreases the Kₘ of the enzyme for the substrate",
+          "A competitive inhibitor reacts with the enzyme to form an enzyme inhibitor complex",
+          "In competitive inhibition, the inhibitor molecule is not chemically changed by the enzyme"
+        ],
+        answer: 1,
+        explanation: "A competitive inhibitor increases the apparent Kₘ (decreases affinity of the enzyme for the substrate), while Vₘₐₓ remains unchanged."
+      },
+      {
+        id: 30,
+        year: "2014",
+        stem: `Select the option which is <strong>not correct</strong> with respect to enzyme action:`,
+        options: [
+          "Malonate is a competitive inhibitor of succinic dehydrogenase",
+          "Substrate binds with enzyme at its active site",
+          "Addition of lot of succinate does not reverse the inhibition of succinic dehydrogenase by malonate",
+          "A non-competitive inhibitor binds the enzyme at a site distinct from that which binds the substrate"
+        ],
+        answer: 2,
+        explanation: "Competitive inhibition is reversible: adding excess substrate (succinate) outcompetes malonate and reverses the inhibition."
+      },
+      {
+        id: 31,
+        year: "2013",
+        stem: `The essential chemical components of many coenzymes are`,
+        options: ["Vitamins", "Proteins", "Nucleic acids", "Carbohydrates"],
+        answer: 0,
+        explanation: "Many coenzymes (like NAD, NADP, FAD) contain vitamins (e.g., niacin, riboflavin) as their essential chemical components."
+      },
+      {
+        id: 32,
+        year: "2013",
+        stem: `Transition state structure of the substrate formed during an enzymatic reaction is:`,
+        options: [
+          "Permanent and stable",
+          "Transient but stable",
+          "Permanent but unstable",
+          "Transient and unstable"
+        ],
+        answer: 3,
+        explanation: "During catalysis, the substrate forms a high-energy, transient (short-lived), and unstable transition state structure."
+      },
+      {
+        id: 33,
+        year: "2023",
+        stem: `Cellulose does not form blue colour with Iodine because`,
+        options: [
+          "It breaks down when iodine reacts with it.",
+          "It is a disaccharide.",
+          "It is a helical molecule.",
+          "It does not contain complex helices and hence cannot hold iodine molecules."
+        ],
+        answer: 3,
+        explanation: "Unlike starch, cellulose is a straight-chain polysaccharide without complex helices, so it cannot trap I₂ molecules to produce a blue colour."
+      },
+      {
+        id: 34,
+        year: "2023",
+        stem: `Given below are two statements:<br>
+        <div class="mt-2 space-y-1.5 text-slate-800">
+          <div><strong>Statement I:</strong> Low temperature preserves the enzyme in a temporarily inactive state whereas high temperature destroys enzymatic activity because proteins are denatured by heat.</div>
+          <div><strong>Statement II:</strong> When the inhibitor closely resembles the substrate in its molecular structure and inhibits the activity of the enzyme, it is known as competitive inhibitor.</div>
+        </div>
+        <div class="mt-2">In the light of the above statements, choose the correct answer from the options given below:</div>`,
+        options: [
+          "Statement I is false but Statement II is true.",
+          "Both Statement I and Statement II are true.",
+          "Both Statement I and Statement II are false.",
+          "Statement I is true but Statement II is false."
+        ],
+        answer: 1,
+        explanation: "Both Statement I (temperature effects on enzymes) and Statement II (definition of competitive inhibition) are directly true as per NCERT."
+      },
+      {
+        id: 35,
+        year: "2023",
+        stem: `Given below are two statements:<br>
+        <div class="mt-2 space-y-1.5 text-slate-800">
+          <div><strong>Statement I:</strong> A protein is imagined as a line, the left end represented by first amino acid (C-terminal) and the right end represented by last amino acid (N-terminal).</div>
+          <div><strong>Statement II:</strong> Adult human haemoglobin consists of 4 subunits (two subunits of α type and two subunits of β type).</div>
+        </div>
+        <div class="mt-2">In the light of the above statements, choose the correct answer from the options given below:</div>`,
+        options: [
+          "Statement I is false but Statement II is true.",
+          "Both Statement I and Statement II are true.",
+          "Both Statement I and Statement II are false.",
+          "Statement I is true but Statement II is false."
+        ],
+        answer: 0,
+        explanation: "Statement I is false because the left end (first amino acid) is the N-terminal and the right end (last amino acid) is the C-terminal. Statement II is true."
+      },
+      {
+        id: 36,
+        year: "NEET-2024",
+        stem: `Lecithin, a small molecular weight organic compound found in living tissues, is an example of:`,
+        options: ["Amino acids", "Phospholipids", "Glycerides", "Carbohydrates"],
+        answer: 1,
+        explanation: "Lecithin is a phospholipid found in cell membranes."
+      },
+      {
+        id: 37,
+        year: "NEET-2024",
+        stem: `The cofactor of the enzyme carboxypeptidase is:`,
+        options: ["Zinc", "Niacin", "Flavin", "Haem"],
+        answer: 0,
+        explanation: "Zinc (Zn²⁺) is the metal ion cofactor required for the proteolytic enzyme carboxypeptidase."
+      },
+      {
+        id: 38,
+        year: "NEET-2024",
+        stem: `Inhibition of Succinic dehydrogenase enzyme by malonate is a classical example of:`,
+        options: [
+          "Cofactor inhibition",
+          "Feedback inhibition",
+          "Competitive inhibition",
+          "Enzyme activation"
+        ],
+        answer: 2,
+        explanation: "Malonate closely resembles succinate in structure and competes for the active site of succinic dehydrogenase."
+      },
+      {
+        id: 39,
+        year: "NEET-2024",
+        stem: `Match List-I with List-II. Choose the correct answer from the options given below.`,
+        table: {
+          headers: ["List-I", "List-II"],
+          rows: [
+            ["A. GLUT-4", "I. Hormone"],
+            ["B. Insulin", "II. Enzyme"],
+            ["C. Trypsin", "III. Intercellular ground substance"],
+            ["D. Collagen", "IV. Enables glucose transport into cells"]
+          ]
+        },
+        options: [
+          "A-IV, B-I, C-II, D-III",
+          "A-I, B-II, C-III, D-IV",
+          "A-II, B-III, C-IV, D-I",
+          "A-III, B-IV, C-I, D-II"
+        ],
+        answer: 0,
+        explanation: "GLUT-4 enables glucose transport (IV); Insulin is a hormone (I); Trypsin is an enzyme (II); Collagen is intercellular ground substance (III)."
+      },
+      {
+        id: 40,
+        year: "NEET-2024",
+        stem: `Match List I with List II. Choose the correct answer from the options given below:`,
+        table: {
+          headers: ["List-I", "List-II"],
+          rows: [
+            ["A. Lipase", "I. Peptide bond"],
+            ["B. Nuclease", "II. Ester bond"],
+            ["C. Protease", "III. Glycosidic bond"],
+            ["D. Amylase", "IV. Phosphodiester bond"]
+          ]
+        },
+        options: [
+          "A-IV, B-II, C-III, D-I",
+          "A-III, B-II, C-I, D-IV",
+          "A-II, B-IV, C-I, D-III",
+          "A-IV, B-I, C-III, D-II"
+        ],
+        answer: 2,
+        explanation: "Lipase breaks ester bonds (II); Nuclease breaks phosphodiester bonds (IV); Protease breaks peptide bonds (I); Amylase breaks glycosidic bonds (III)."
+      },
+      {
+        id: 41,
+        year: "NEET-2024",
+        stem: `Regarding catalytic cycle of an enzyme action, select the correct sequential steps:<br>
+        <div class="mt-2 space-y-1 text-slate-800">
+          <div><strong>A.</strong> Substrate enzyme complex formation.</div>
+          <div><strong>B.</strong> Free enzyme ready to bind with another substrate.</div>
+          <div><strong>C.</strong> Release of products.</div>
+          <div><strong>D.</strong> Chemical bonds of the substrate broken.</div>
+          <div><strong>E.</strong> Substrate binding to active site.</div>
+        </div>
+        <div class="mt-2">Choose the correct answer from the options given below:</div>`,
+        options: [
+          "E, A, D, C, B",
+          "A, E, B, D, C",
+          "B, A, C, D, E",
+          "E, D, C, B, A"
+        ],
+        answer: 0,
+        explanation: "Sequence: (E) Substrate binds to active site -> (A) Enzyme-substrate complex forms -> (D) Chemical bonds broken -> (C) Products released -> (B) Free enzyme ready for next substrate."
+      }
+    ];
+
+    // ==================== STATE ====================
+    let selectedDurationMinutes = 45;
+    let currentIndex = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+    let visited = Array(QUESTIONS.length).fill(false);
+    let marked = Array(QUESTIONS.length).fill(false);
+    let timerInterval = null;
+    let secondsRemaining = 45 * 60;
+    let elapsedSeconds = 0;
+    let examSubmitted = false;
+
+    // ==================== DOM REFS ====================
+    const startScreen = document.getElementById("start-screen");
+    const examScreen = document.getElementById("exam-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const submitModal = document.getElementById("submit-modal");
+    const paletteSidebar = document.getElementById("palette-sidebar");
+
+    // ==================== INIT & EVENT LISTENERS ====================
+    document.querySelectorAll(".duration-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".duration-btn").forEach(b => {
+          b.classList.remove("border-blue-600", "bg-blue-50", "text-blue-900");
+          b.classList.add("border-slate-200", "bg-white", "text-slate-700");
+        });
+        btn.classList.remove("border-slate-200", "bg-white", "text-slate-700");
+        btn.classList.add("border-blue-600", "bg-blue-50", "text-blue-900");
+        selectedDurationMinutes = parseInt(btn.dataset.minutes, 10);
+      });
+    });
+
+    document.getElementById("start-exam-btn").addEventListener("click", startExam);
+    document.getElementById("btn-prev").addEventListener("click", () => goToQuestion(currentIndex - 1));
+    document.getElementById("btn-save-next").addEventListener("click", saveAndNext);
+    document.getElementById("btn-mark-review").addEventListener("click", markForReviewAndNext);
+    document.getElementById("btn-clear").addEventListener("click", clearResponse);
+
+    document.getElementById("toggle-palette-btn").addEventListener("click", () => {
+      paletteSidebar.classList.toggle("hidden");
+      paletteSidebar.classList.toggle("flex");
+    });
+    document.getElementById("close-palette-btn").addEventListener("click", () => {
+      paletteSidebar.classList.add("hidden");
+      paletteSidebar.classList.remove("flex");
+    });
+
+    document.getElementById("open-submit-modal-btn").addEventListener("click", openSubmitModal);
+    document.getElementById("cancel-submit-btn").addEventListener("click", () => submitModal.classList.add("hidden"));
+    document.getElementById("confirm-submit-btn").addEventListener("click", submitExam);
+    document.getElementById("retake-btn").addEventListener("click", resetExam);
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-blue-700", "text-white");
+          b.classList.add("bg-white", "border", "border-slate-300", "text-slate-700");
+        });
+        btn.classList.remove("bg-white", "border", "border-slate-300", "text-slate-700");
+        btn.classList.add("bg-blue-700", "text-white");
+        renderReviewList(btn.dataset.filter);
+      });
+    });
+
+    // Keyboard shortcuts during exam
+    document.addEventListener("keydown", (e) => {
+      if (examScreen.classList.contains("hidden") || !submitModal.classList.contains("hidden") || examSubmitted) return;
+      if (e.key >= "1" && e.key <= "4") {
+        selectOption(parseInt(e.key, 10) - 1);
+      } else if (e.key === "ArrowRight") {
+        if (currentIndex < QUESTIONS.length - 1) goToQuestion(currentIndex + 1);
+      } else if (e.key === "ArrowLeft") {
+        if (currentIndex > 0) goToQuestion(currentIndex - 1);
+      }
+    });
+
+    // ==================== EXAM LOGIC ====================
+    function startExam() {
+      currentIndex = 0;
+      answers = Array(QUESTIONS.length).fill(null);
+      visited = Array(QUESTIONS.length).fill(false);
+      marked = Array(QUESTIONS.length).fill(false);
+      examSubmitted = false;
+      elapsedSeconds = 0;
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+
+      if (selectedDurationMinutes > 0) {
+        secondsRemaining = selectedDurationMinutes * 60;
+      } else {
+        secondsRemaining = 0;
+      }
+
+      startTimer();
+      goToQuestion(0);
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        if (selectedDurationMinutes > 0) {
+          secondsRemaining--;
+          updateTimerDisplay();
+          if (secondsRemaining <= 0) {
+            clearInterval(timerInterval);
+            submitExam();
+          }
+        } else {
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(Math.max(0, totalSec) / 60);
+      const secs = Math.max(0, totalSec) % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById("timer-display");
+      const box = document.getElementById("timer-box");
+      if (selectedDurationMinutes > 0) {
+        display.textContent = formatTime(secondsRemaining);
+        if (secondsRemaining <= 300) {
+          box.classList.remove("bg-blue-950/80", "border-blue-700");
+          box.classList.add("bg-rose-700", "border-rose-500", "animate-pulse");
+        } else {
+          box.classList.add("bg-blue-950/80", "border-blue-700");
+          box.classList.remove("bg-rose-700", "border-rose-500", "animate-pulse");
+        }
+      } else {
+        display.textContent = formatTime(elapsedSeconds);
+      }
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      currentIndex = idx;
+      visited[idx] = true;
+      renderQuestion();
+      renderPalette();
+      document.getElementById("question-scroll-area").scrollTop = 0;
+    }
+
+    function selectOption(optIdx) {
+      answers[currentIndex] = optIdx;
+      renderOptions();
+      renderPalette();
+    }
+
+    function clearResponse() {
+      answers[currentIndex] = null;
+      marked[currentIndex] = false;
+      renderOptions();
+      renderPalette();
+    }
+
+    function saveAndNext() {
+      marked[currentIndex] = false;
+      if (currentIndex < QUESTIONS.length - 1) {
+        goToQuestion(currentIndex + 1);
+      } else {
+        renderPalette();
+        openSubmitModal();
+      }
+    }
+
+    function markForReviewAndNext() {
+      marked[currentIndex] = true;
+      if (currentIndex < QUESTIONS.length - 1) {
+        goToQuestion(currentIndex + 1);
+      } else {
+        renderPalette();
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      document.getElementById("q-num").textContent = q.id;
+      document.getElementById("q-year").textContent = q.year;
+      document.getElementById("question-stem").innerHTML = q.stem;
+
+      const extraEl = document.getElementById("question-extra");
+      extraEl.innerHTML = "";
+      if (q.table) {
+        const tableHtml = `
+          <div class="overflow-x-auto max-w-2xl">
+            <table class="w-full border-collapse border border-slate-300 text-sm rounded-lg overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100">
+                  <th class="border border-slate-300 px-4 py-2 text-left font-bold text-slate-800">${q.table.headers[0]}</th>
+                  <th class="border border-slate-300 px-4 py-2 text-left font-bold text-slate-800">${q.table.headers[1]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${q.table.rows.map(r => `
+                  <tr class="bg-white">
+                    <td class="border border-slate-300 px-4 py-2 text-slate-800 font-medium">${r[0]}</td>
+                    <td class="border border-slate-300 px-4 py-2 text-slate-800 font-medium">${r[1]}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`;
+        extraEl.innerHTML = tableHtml;
+      } else if (q.svg) {
+        extraEl.innerHTML = q.svg;
+      }
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      const saveBtn = document.getElementById("btn-save-next");
+      saveBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Save & Finish" : "Save & Next →";
+
+      renderOptions();
+    }
+
+    function renderOptions() {
+      const q = QUESTIONS[currentIndex];
+      const container = document.getElementById("options-container");
+      const selected = answers[currentIndex];
+
+      container.innerHTML = q.options.map((opt, idx) => {
+        const isSelected = selected === idx;
+        return `
+          <button type="button" data-opt="${idx}" class="option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3.5 ${
+            isSelected
+              ? "border-blue-600 bg-blue-50/80 shadow-xs"
+              : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+          }">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+              isSelected
+                ? "bg-blue-600 text-white"
+                : "bg-slate-100 text-slate-700 border border-slate-300"
+            }">${idx + 1}</span>
+            <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".option-card").forEach(btn => {
+        btn.addEventListener("click", () => selectOption(parseInt(btn.dataset.opt, 10)));
+      });
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("palette-grid");
+      let answeredCount = 0;
+      let notAnsweredCount = 0;
+      let notVisitedCount = 0;
+      let markedCount = 0;
+
+      grid.innerHTML = QUESTIONS.map((q, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isAnswered = answers[idx] !== null;
+        const isMarked = marked[idx];
+        const isVisited = visited[idx];
+
+        let styleClass = "bg-slate-200 text-slate-700 border border-slate-300 rounded-md";
+        let dotHtml = "";
+
+        if (isMarked && isAnswered) {
+          styleClass = "bg-purple-600 text-white rounded-full";
+          dotHtml = `<span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white"></span>`;
+          answeredCount++;
+          markedCount++;
+        } else if (isMarked) {
+          styleClass = "bg-purple-600 text-white rounded-full";
+          markedCount++;
+        } else if (isAnswered) {
+          styleClass = "bg-emerald-600 text-white rounded-md";
+          answeredCount++;
+        } else if (isVisited) {
+          styleClass = "bg-rose-500 text-white rounded-md";
+          notAnsweredCount++;
+        } else {
+          notVisitedCount++;
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-blue-600 ring-offset-2" : "";
+
+        return `
+          <button type="button" data-idx="${idx}" class="palette-btn relative w-10 h-10 font-bold text-xs flex items-center justify-center ${styleClass} ${ringClass}">
+            ${q.id}
+            ${dotHtml}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("count-answered").textContent = answeredCount;
+      document.getElementById("count-not-answered").textContent = notAnsweredCount;
+      document.getElementById("count-not-visited").textContent = notVisitedCount;
+      document.getElementById("count-marked").textContent = markedCount;
+
+      grid.querySelectorAll(".palette-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          goToQuestion(parseInt(btn.dataset.idx, 10));
+          if (window.innerWidth < 1024) {
+            paletteSidebar.classList.add("hidden");
+            paletteSidebar.classList.remove("flex");
+          }
+        });
+      });
+    }
+
+    function openSubmitModal() {
+      const answeredCount = answers.filter(a => a !== null).length;
+      const markedCount = marked.filter(Boolean).length;
+      document.getElementById("modal-answered").textContent = answeredCount;
+      document.getElementById("modal-unanswered").textContent = QUESTIONS.length - answeredCount;
+      document.getElementById("modal-marked").textContent = markedCount;
+      submitModal.classList.remove("hidden");
+    }
+
+    function submitExam() {
+      if (timerInterval) clearInterval(timerInterval);
+      examSubmitted = true;
+      submitModal.classList.add("hidden");
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        if (answers[idx] === null) {
+          skipped++;
+        } else if (answers[idx] === q.answer) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score = correct * 4 - wrong;
+      const maxScore = QUESTIONS.length * 4;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById("res-score").textContent = `${score} / ${maxScore}`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-skipped").textContent = skipped;
+      document.getElementById("res-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("res-time").textContent = formatTime(elapsedSeconds);
+
+      // Update filter button counts
+      const filters = document.querySelectorAll(".filter-btn");
+      filters[0].textContent = `All (${QUESTIONS.length})`;
+      filters[1].textContent = `Correct (${correct})`;
+      filters[2].textContent = `Incorrect (${wrong})`;
+      filters[3].textContent = `Unattempted (${skipped})`;
+
+      renderReviewList("all");
+    }
+
+    function renderReviewList(filter) {
+      const listEl = document.getElementById("review-list");
+      const items = QUESTIONS.map((q, idx) => ({ q, idx, userAns: answers[idx] })).filter(item => {
+        if (filter === "correct") return item.userAns === item.q.answer;
+        if (filter === "wrong") return item.userAns !== null && item.userAns !== item.q.answer;
+        if (filter === "skipped") return item.userAns === null;
+        return true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 text-sm">No questions in this category.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(({ q, idx, userAns }) => {
+        const isCorrect = userAns === q.answer;
+        const isSkipped = userAns === null;
+        const badge = isSkipped
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300">Unattempted (0)</span>`
+          : isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Correct (+4)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">Incorrect (-1)</span>`;
+
+        const tableHtml = q.table ? `
+          <div class="overflow-x-auto my-3">
+            <table class="w-full max-w-xl border-collapse border border-slate-300 text-xs">
+              <thead><tr class="bg-slate-100"><th class="border border-slate-300 px-3 py-1.5 text-left">${q.table.headers[0]}</th><th class="border border-slate-300 px-3 py-1.5 text-left">${q.table.headers[1]}</th></tr></thead>
+              <tbody>${q.table.rows.map(r => `<tr><td class="border border-slate-300 px-3 py-1.5">${r[0]}</td><td class="border border-slate-300 px-3 py-1.5">${r[1]}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>` : "";
+
+        const svgHtml = q.svg ? `<div class="my-3">${q.svg}</div>` : "";
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let cls = "border-slate-200 bg-slate-50 text-slate-700";
+          let tag = "";
+          if (oIdx === q.answer) {
+            cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+            tag = `<span class="ml-auto text-xs font-bold text-emerald-700">✓ Correct Answer</span>`;
+          } else if (oIdx === userAns && !isCorrect) {
+            cls = "border-rose-400 bg-rose-50 text-rose-900";
+            tag = `<span class="ml-auto text-xs font-bold text-rose-700">✗ Your Choice</span>`;
+          }
+          return `<div class="px-3.5 py-2 rounded-lg border text-sm flex items-center gap-2 ${cls}"><span class="font-bold">${oIdx + 1}.</span><span>${opt}</span>${tag}</div>`;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900">Q${q.id}.</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-semibold">${q.year}</span>
+              </div>
+              ${badge}
+            </div>
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed">${q.stem}</div>
+            ${tableHtml}
+            ${svgHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-lg p-3 text-xs sm:text-sm text-blue-950">
+              <span class="font-bold">Explanation:</span> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetExam() {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
